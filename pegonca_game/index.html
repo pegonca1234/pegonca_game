@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>pegonca_game</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#050505;
+    color:white;
+    font-family:Arial;
+}
+
+.container{
+    text-align:center;
+}
+
+#energy{
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+#risk{
+    font-size:1rem;
+    color:#ff4b4b;
+}
+
+#orb{
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    margin:25px auto;
+    background:radial-gradient(circle,#00f2fe,#4facfe);
+    box-shadow:0 0 30px #00f2fe;
+    cursor:pointer;
+    transition:transform 0.05s, box-shadow 0.2s;
+}
+
+#orb:hover{
+    transform:scale(1.05);
+}
+
+button{
+    padding:10px 20px;
+    font-size:1rem;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    margin:5px;
+}
+
+#cashout{
+    background:#2ecc71;
+    color:black;
+}
+
+#reset{
+    background:#ff4b4b;
+    color:white;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div id="energy">ENERGÍA: 0</div>
+    <div id="risk">RIESGO: 0%</div>
+
+    <div id="orb"></div>
+
+    <button id="cashout">RETIRARSE</button>
+    <button id="reset">REINTENTAR</button>
+</div>
+
+<script>
+let energy = 0;
+let risk = 0;
+let alive = true;
+
+const energyEl = document.getElementById("energy");
+const riskEl = document.getElementById("risk");
+const orb = document.getElementById("orb");
+const cashout = document.getElementById("cashout");
+const reset = document.getElementById("reset");
+
+orb.onclick = () => {
+    if(!alive) return;
+
+    energy++;
+    risk += Math.random() * 5;
+
+    energyEl.innerText = "ENERGÍA: " + energy;
+    riskEl.innerText = "RIESGO: " + Math.floor(risk) + "%";
+
+    orb.style.boxShadow = `0 0 ${30 + risk}px #ff4b4b`;
+
+    if(Math.random() * 100 < risk){
+        explode();
+    }
+};
+
+cashout.onclick = () => {
+    if(!alive) return;
+    alive = false;
+    orb.style.background = "radial-gradient(circle,#2ecc71,#27ae60)";
+    cashout.style.display = "none";
+    reset.style.display = "inline-block";
+};
+
+reset.onclick = () => {
+    energy = 0;
+    risk = 0;
+    alive = true;
+    energyEl.innerText = "ENERGÍA: 0";
+    riskEl.innerText = "RIESGO: 0%";
+    orb.style.background = "radial-gradient(circle,#00f2fe,#4facfe)";
+    orb.style.boxShadow = "0 0 30px #00f2fe";
+    cashout.style.display = "inline-block";
+    reset.style.display = "none";
+};
+
+function explode(){
+    alive = false;
+    energyEl.innerText = "💥 ERES CACHUDO, LA ABIGAIL TIENE OTROS BEBES💥";
+    orb.style.background = "radial-gradient(circle,#ff4b4b,#c0392b)";
+    cashout.style.display = "none";
+    reset.style.display = "inline-block";
+}
+</script>
+
+</body>
+</html>
